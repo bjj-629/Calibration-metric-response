@@ -1,11 +1,3 @@
-# 이진 예측모형에서 예측확률 변화에 따른 보정지표의 반응 비교
-
-**Comparison of Calibration Metric Responses to Changes in Predicted Probabilities for Binary Prediction Models**
-
-정병준, 엄태웅 (국립부경대학교 통계·데이터사이언스학부)
-
-이 저장소에는 논문의 분석 코드, 결과 자료, 그리고 본문에 싣지 않은 보충자료가 있습니다.
-
 ## 보충자료
 
 [`supplementary/Supplementary_Material.docx`](supplementary/Supplementary_Material.docx) (같은 내용: [`Supplementary_Material.md`](supplementary/Supplementary_Material.md))
