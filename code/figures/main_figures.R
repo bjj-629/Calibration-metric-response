@@ -3,14 +3,15 @@
 #   그림 1: 변형 전후 AUC 산점도
 #   그림 2: 점·선 그래프 (AUC 군 안에 사건발생률, 공통 y축) + 95% 몬테카를로 구간,
 #           흑백에서도 구분되도록 지표별 점 모양 구분
-#   그림 3: 점 그래프 (x축 = 지표) + Bank Marketing 2,000회 반복 평균(구간 포함) 추가
+#   그림 3: 점 그래프 (x축 = 지표): Bank Marketing 2,000회 반복 평균과 참조 모의실험 조건
 #
 # 실행: source("main_figures.R", encoding = "UTF-8")
 # 출력: SIM_OUT/main_figures/ 에 png·tiff(300 dpi, 폭 16 cm, 글자 9 pt)와 그림별 수치 CSV
 # ============================================================================
 
-SIM_OUT      <- "simulation_n300_fixed"   # 01_simulation.R 결과 폴더
-REAL_REP_CSV <- "real_parallel_2000/bank_marketing_2000_repetitions.csv"   # 02_real_data_2000_splits.R 결과
+ROOT_DIR     <- "."   # 01·02 스크립트의 ROOT_DIR과 같은 폴더
+SIM_OUT      <- file.path(ROOT_DIR, "simulation_n100-300-500_fixed")   # 01_simulation.R 결과 폴더
+REAL_REP_CSV <- file.path(ROOT_DIR, "real_parallel_2000", "bank_marketing_2000_repetitions.csv")   # 02_real_data_2000_splits.R 결과
 FIG_DIR      <- file.path(SIM_OUT, "main_figures")
 N_TEST       <- 300L
 dir.create(FIG_DIR, recursive = TRUE, showWarnings = FALSE)
@@ -32,13 +33,6 @@ KAPPA_LAB <- expression("Response coefficient" ~ kappa)
 M_COL <- c("#1a1a1a", "#4a5d78", "#7a7a7a", "#8fa0b3")
 M_PCH <- c(16, 17, 15, 23)          # ● ▲ ■ ◇
 M_DODGE <- c(-0.15, -0.05, 0.05, 0.15)
-
-# [표 6] 단일분할 반응계수 (원고 값; MCSE 없음)
-T6 <- data.frame(scenario = SC_KEYS,
-                 ECE      = c(0.7779,  0.0000, -0.2576, 0.8691),
-                 ICI      = c(0.7428, -0.0804, -0.2907, 0.8003),
-                 ECCE_MAD = c(0.8952,  0.9798,  0.4777, 0.4624),
-                 ECCE_R   = c(0.8414,  0.1382, -0.1138, 0.4061))
 
 save_fig <- function(stem, fun, w_in, h_in) {
   png(file.path(FIG_DIR, paste0(stem, ".png")), width = w_in, height = h_in, units = "in",
@@ -153,13 +147,13 @@ if (INCLUDE_REPEATED) {
 }
 
 SRC <- data.frame(
-  key = c("s05", "single", "rep", "s20"),
-  lab = c("Simulation: Mid, event rate 0.05", "Bank Marketing: single split",
-          "Bank Marketing: mean of 2,000 splits", "Simulation: Mid, event rate 0.20"),
-  col = c("grey45", "black", "black", "#3a7ca5"),
-  pch = c(16, 18, 5, 15),
-  cex = c(1.1, 1.5, 1.1, 1.1),
-  off = c(-0.24, -0.08, 0.08, 0.24), stringsAsFactors = FALSE)
+  key = c("s05", "rep", "s20"),
+  lab = c("Simulation: Mid, event rate 0.05", "Bank Marketing: mean of 2,000 splits",
+          "Simulation: Mid, event rate 0.20"),
+  col = c("grey45", "black", "#3a7ca5"),
+  pch = c(16, 18, 15),
+  cex = c(1.1, 1.5, 1.1),
+  off = c(-0.2, 0, 0.2), stringsAsFactors = FALSE)
 if (!INCLUDE_REPEATED) SRC <- SRC[SRC$key != "rep", ]
 
 src_vals <- function(sc, key) {
@@ -169,9 +163,6 @@ src_vals <- function(sc, key) {
       rs[rs$auc_level == "Medium" & abs(rs$prev - p) < 1e-9 & rs$scenario == sc & rs$metric == m,
          c("response", "ci_lower", "ci_upper")])))
     return(data.frame(r = v[, 1], lo = v[, 2], hi = v[, 3]))
-  }
-  if (key == "single") {
-    return(data.frame(r = as.numeric(T6[T6$scenario == sc, METRICS]), lo = NA_real_, hi = NA_real_))
   }
   r <- rep_stat[rep_stat$scenario == sc, ]; r <- r[match(METRICS, r$metric), ]
   data.frame(r = r$response, lo = r$lo, hi = r$hi)
@@ -206,7 +197,7 @@ draw_fig3 <- function() {
   }
   par(mar = c(0, 0, 0, 0), cex = 1); plot.new()
   legend("center", SRC$lab, col = SRC$col, pch = SRC$pch, pt.cex = SRC$cex, pt.lwd = 1.2,
-         ncol = 2, bty = "n", x.intersp = 0.8)
+         ncol = 3, bty = "n", x.intersp = 0.8, cex = 0.85)
 }
 save_fig("fig3_real_vs_reference", draw_fig3, FIG_W_IN, FIG_W_IN * 0.78)
 

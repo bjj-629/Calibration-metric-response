@@ -12,7 +12,8 @@
 #   fig11_numbers.csv       : 캡션·본문용 수치
 # ============================================================================
 
-OUT      <- "simulation_n300_fixed"   # 01_simulation.R 결과 폴더
+ROOT_DIR <- "."   # 01_simulation.R의 ROOT_DIR과 같은 폴더
+OUT      <- file.path(ROOT_DIR, "simulation_n100-300-500_fixed")   # 01_simulation.R 결과 폴더
 DESIGN   <- 135L          # Mid AUC, 사건발생률 0.05, n=300
 ITER     <- 608L          # 평균과 같은 부호 패턴(ECE −, ICI·ECCE-MAD·ECCE-R +)이면서 크기가 평균에 가장 가까운 반복
 TYPE     <- "under"       # "over" | "under" | "extreme" | "center"

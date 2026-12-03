@@ -1,3 +1,9 @@
+# 이진 예측모형에서 예측확률 변화에 따른 보정지표의 반응 비교
+
+**Comparison of Calibration Metric Responses to Changes in Predicted Probabilities for Binary Prediction Models**
+
+이 저장소에는 논문의 분석 코드, 결과 자료, 그리고 본문에 싣지 않은 보충자료가 있습니다.
+
 ## 보충자료
 
 [`supplementary/Supplementary_Material.docx`](supplementary/Supplementary_Material.docx) (같은 내용: [`Supplementary_Material.md`](supplementary/Supplementary_Material.md))
@@ -43,13 +49,13 @@ R 4.4.0에서 작성하고 실행했습니다. 실행 순서는 다음과 같습
 1. **모의실험:** `code/simulation/01_simulation.R`
    - 결과 폴더는 `ROOT_DIR`, 사용할 코어 수는 `WORKERS`로 지정합니다.
    - `MAX_ITER <- 10L`로 시험 실행한 뒤 `MAX_ITER <- B`로 본 실행합니다.
-   - 검증표본 크기 민감도 분석은 `N_TEST_VALUES <- c(100L, 300L, 500L)`로 실행합니다.
+   - 기본 설정(`N_TEST_VALUES <- c(100L, 300L, 500L)`)으로 실행하면 결과가 `ROOT_DIR/simulation_n100-300-500_fixed` 폴더에 저장됩니다.
    - 시드: 훈련자료는 `500000000 + design_id*10000 + 2*iter - 1`, 검증자료는 `… + 2*iter`입니다. 난수생성기는 Mersenne-Twister / Inversion / Rejection으로 지정합니다.
 2. **실제자료:** `code/real_data/02_real_data_2000_splits.R`
    - 실행 전 [UCI Bank Marketing](https://doi.org/10.24432/C5K306)에서 전체 자료 파일 `bank-full.csv`(45,211건)를 내려받아 `bank_data/` 폴더에 둡니다.
    - 사용 패키지: `pROC`, `future`, `future.apply`
 3. **그림:** `code/figures/main_figures.R`, `code/figures/supplementary_decomposition.R`
-   - 1·2단계 결과 폴더 경로를 스크립트 앞부분에서 지정합니다.
+   - 스크립트 앞부분의 `ROOT_DIR`을 1·2단계와 같은 폴더로 지정합니다. [그림 1]은 1단계에서 만들어지는 `metric_iteration_all.rds`를, 보충 그림은 `predictions/` 폴더를 사용합니다(용량 문제로 저장소에는 포함하지 않음).
 
 ## 인용
 

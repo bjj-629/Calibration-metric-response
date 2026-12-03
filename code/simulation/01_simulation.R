@@ -5,6 +5,7 @@
 #  - 주 분석: 전역상향·전역하향·극단화(이동량 100%), 중심화(λ = 0.50), ECE 10구간, ICI span 0.75
 #  - 민감도 분석(보충자료): 이동량 75·50·25%, 중심화 λ = 0.75·0.25,
 #    ECE 5·15구간, ICI span 0.50·1.00, 검증표본 크기 100·500 (N_TEST_VALUES)
+#  - 결과 폴더: ROOT_DIR/simulation_n100-300-500_fixed
 #  - 같은 반복에서 계산한 두 지표 반응계수 차이의 MCSE
 #
 # 실행:  source("01_simulation.R", encoding = "UTF-8")
@@ -31,7 +32,7 @@ CHUNK_SIZE <- 25L     # 작업 1개 = 한 설계의 연속 25회 반복
 RESUME     <- TRUE    # 중단 후 재실행 시 완료된 묶음은 건너뜀
 
 # 주 분석: n_test = 300. 검증표본 크기 민감도 분석: c(100L, 300L, 500L)
-N_TEST_VALUES <- 300L
+N_TEST_VALUES <- c(100L, 300L, 500L)   # 주 분석 300 + 검증표본 크기 민감도 분석 100·500
 # 검증자료 사건 수: "fixed" = floor(n*prev + 0.5) (원고 식 22), "binomial" = rbinom
 TEST_EVENTS <- "fixed"
 
